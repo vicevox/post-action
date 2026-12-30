@@ -17,3 +17,18 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+
+  # The runner must start the action and show its error. It has no API key here.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - id: post
+        continue-on-error: true
+        uses: ./
+        with:
+          api-key: btk1_none
+          accounts: sandbox:demo
+          text: Hello
+      - if: steps.post.outcome != 'failure'
+        run: exit 1
