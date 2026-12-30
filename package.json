@@ -1,0 +1,15 @@
+{
+  "name": "vicevox-post-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action that posts to social media from your own accounts",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "test:sandbox": "node --test test/sandbox.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

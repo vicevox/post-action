@@ -1,0 +1,48 @@
+name: Post to social media with ViceVox
+description: "Posts from your own accounts on X, LinkedIn, Bluesky, Reddit, Instagram and 38 more platforms, for example at each release."
+author: ViceVox
+branding:
+  icon: send
+  color: gray-dark
+inputs:
+  api-key:
+    description: "A ViceVox API key with the scopes `content_read`, `content_write` and `content_publish`. Keep it in a secret."
+    required: true
+  accounts:
+    description: "The accounts that post, one on each line: `platform:handle` such as `bluesky:acme.dev`, or an account ID."
+    required: true
+  text:
+    description: The text of the post. It can be empty when the post has media.
+    default: ""
+  thread:
+    description: "The posts that follow as a thread, with a line that has only `---` between them. For platforms that have threads."
+    default: ""
+  media:
+    description: "Images, one video or a PDF, one on each line: a path in the workspace or a public https URL. For an alt text write `path | alt text`."
+    default: ""
+  title:
+    description: The title, where the platform has one, such as Reddit or YouTube.
+    default: ""
+  link:
+    description: The link of a link post, such as on Reddit or Pinterest.
+    default: ""
+  destination:
+    description: "Where to post when not on the account itself: a subreddit, a page, a group, a board or a channel."
+    default: ""
+  run-at:
+    description: "Post later: an RFC 3339 time such as `2027-03-01T09:00:00Z`, 1 minute to 30 days from now."
+    default: ""
+  dry-run:
+    description: "`true` checks the accounts, the fields, the media and the limits of your plan, and publishes nothing."
+    default: "false"
+  timeout:
+    description: How many seconds to wait for the posts to be live.
+    default: "300"
+outputs:
+  urls:
+    description: The URLs of the posts, one on each line.
+  results:
+    description: "A JSON array with one object for each account: `account`, `platform`, `status`, `url` and `error`."
+runs:
+  using: node24
+  main: src/main.mjs
